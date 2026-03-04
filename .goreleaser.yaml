@@ -1,0 +1,32 @@
+project_name: dotctl
+
+builds:
+  - id: dotctl
+    main: ./cmd/dotctl/main.go
+    binary: dotctl
+    goos:
+      - linux
+      - darwin
+      - windows
+    goarch:
+      - amd64
+      - arm64
+    env:
+      - CGO_ENABLED=0
+    ldflags:
+      - -s -w -X main.Version={{.Version}}
+
+archives:
+  - name_template: "{{ .ProjectName }}_{{ .Version }}_{{ .Os }}_{{ .Arch }}"
+    format: tar.gz
+    format_overrides:
+      - goos: windows
+        format: zip
+
+release:
+  github:
+    owner: BarunKGP
+    name: dotctl
+
+checksum:
+  name_template: "checksums.txt"
